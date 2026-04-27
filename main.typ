@@ -73,10 +73,6 @@
   )
 )
 
-== Logical Link Control and Adaptation Protocol (L2CAP) <l2cap>
-
-Es la capa de transporte del stack, su trabajo es multiplexar los protocolos de capas superiores sobre un mismo enlace, para esto define un conjunto de 39 canales lógicos, también se encarga de segmentar y reensamblar datos para ajustarse al tamaño de los paquetes de la capa de enlace.
-
 == Generic Access Profile (GAP) <gap>
 
 Define cómo un dispositivo central descubre periféricos y se conecta a ellos. El periférico emite paquetes de anuncio periódicamente con información útil, que puede incluir:
@@ -103,7 +99,13 @@ Por razones históricas, los datos de anuncio tienen un tamaño máximo de 31 by
   )
 )
 
-*Nota*: Bluetooth 5 agrega el mecanismo de "extended advertising" que tiene mayor capacidad de información en el anuncio, hacer scan requests deja de ser necesario.
+== Logical Link Control and Adaptation Protocol (L2CAP) <l2cap>
+
+Es la capa de transporte entre LL y los protocolos superiores de BLE.
+
+- Multiplexa protocolos usando identificadores de canal (CID).
+- Segmenta y reensambla mensajes grandes para ajustarlos al tamaño real de los paquetes de la capa de enlace.
+- Provee canales reservados para protocolos base y canales dinámicos para servicios adicionales.
 
 == Attribute Protocol (ATT) <att>
 
@@ -126,11 +128,11 @@ Define cómo el cliente puede descubrir y acceder a un conjunto de fuentes de da
       Define la estructura de los datos usando ATT:
       
       - Organiza atributos en servicios, características y descriptores.
-      - Los UUIDs de estos atributos tienen valores estandarizados que te dicen qué tipo de información entregan.
+      - Existen servicios estandarizados que entregan información específica como "pulso cardíaco" o "batería del dispositivo", estos servicios usan UUIDs de 16 bits.
+      - También se pueden crear servicios propietarios con UUIDs de 128 bits
       - Para recibir notificaciones/indicaciones, el cliente configura el descriptor CCCD (0x2902).
     ]
   )
 )
 
 = Ejemplo práctico
-
